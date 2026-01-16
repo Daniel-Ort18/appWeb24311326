@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="IMGS/ConjMandelIcon.jpg" sizes="5x5"/>
+    <title>El conjunto de Mandelbrot</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script> 
+    <link rel="stylesheet" href="designPr.css">
+</head>
+<body class="index">
+
+    <div>
+        <h1>El conjunto de Mandelbrot</h1>
+    </div>
+    <div>
+        <h2>Definición</h2>
+        <p>Esencialmente, el conjunto de Mandelbrot se genera iterando una función sencilla en los puntos del plano complejo. Los puntos que producen un ciclo (el mismo valor una y otra vez) caen en el conjunto, mientras que los puntos que divergen (dan valores cada vez mayores) quedan fuera de este. Cuando se traza en una pantalla de la computadora con muchos colores (diferentes colores para diferentes tasas de divergencia), los puntos fuera del conjunto pueden producir imágenes de gran belleza. La frontera del conjunto de Mandelbrot es una curva fractal de complejidad infinita, cualquier porción esta frontera puede ser ampliada para revelar detalles cada vez más destacados, incluidas réplicas en miniatura del conjunto completo<a href="#ref1">\(^1\)</a>.</p>
+    </div>
+    <div>
+        <h2>¿Qué es un número complejo?</h2>
+        <p>Los números complejos son el conjunto numérico que abarca a los números reales y a todas las raíces de los polinomios, incluyendo las raíces pares de los números negativos. Estas raíces no existen en el conjunto de los números reales, pero en los números complejos está la solución.
+
+            Un número complejo consta de una parte real y otra denominada “imaginaria”. A la parte real se la llama \(a\), por ejemplo, y la parte imaginaria \(ib\), con \(a\) y \(b\) números reales e “\(i\)” como la unidad imaginaria. De esta forma el número complejo toma la forma<a href="#ref2">\(^2\)</a>:</p>
+        <center><img src="IMGS/numComplejo.jpg"></center>
+    </div>
+    <div>
+        <h2>¿Qué es un fractal?</h2>
+        <p>Un fractal es una figura, que puede ser espacial o plana, formada por componentes infinitos. Su principal característica es que su apariencia y la manera en que se distribuye estadísticamente no varía aun cuando se modifique la escala empleada en la observación. Los fractales son, por lo tanto, elementos calificados como semi geométricos (por su irregularidad no pertenecen a la geometría tradicional) que disponen de una estructura esencial que se reitera a distintas escalas.<a href="#ref3">\(^3\)</a>.</p>
+        <center><img src="IMGS/fractalEj.jpg"></center>
+    </div>
+    <div>
+        <h2>Construcción del Conjunto de Mandelbrot</h2>
+        <p>Dicho esto ahora, ¿Cómo se contruye el conjunto de Mandelbrot?, bien el conjunto de Mandelbrot se construye de la siguiente manera. Tomemos un punto inicial \(z_0\) en el plano complejo. Ahora usaremos la ecuación cuadrática de recurrencia \(z_{n+1} = z_n^2 + z_0\) para obetener una sucesión de números complejos \(z_n\) con \(n=1,2,3,4....\) Decimos que los puntos \(z_n\) forman la órbita de \(z_0\), y el conjunto de Mandelbrot, denotado por \(M\), se define como sigue:
+            
+            Si la órbita \(z_n\) no tiende a infinito, decimos que \(z_0\) pertenece al conjunto \(M\). Si la órbita \(z_n\) tiende a infinito, decimos que el punto \(z_0\) no pertenece a \(M\).
+            
+            Consideremos, por ejemplo, \(z_0 = 1\). Entonces tenemos<a href="#ref1">\(^1\)</a>.</p>
+    </div>
+    <div>
+        <table align="center" border="1">
+            
+            <tr>
+                <th><p>\(z_0\)</p></th>
+                <td><p>\(1\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_1\)</p></th>
+                <td><p>\(1^2 +1 = 2\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_2\)</p></th>
+                <td><p>\(2^2 +1 = 5\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_3\)</p></th>
+                <td><p>\(5^2 +1 = 26\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_4\)</p></th>
+                <td><p>\(26^2 +1 = 677\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_5\)</p></th>
+                <td><p>\(677^2 +1 = 458330\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_6\)</p></th>
+                <td><p>\(458330^2 +1 = 2.100663889x10^{11}\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_7\)</p></th>
+                <td><p>\(2.100663889x10^{22} +1 = 4.412788775x10^{22}\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_8\)</p></th>
+                <td><p>\(4.412788775x10^{44} +1 = 1.947270477x10^{45}\)</p></td>
+            </tr>
+        </table>
+    </div>
+    <div>
+        <p>Como puedes observar, \(z_n\) sólo se hace cada vez más grande. De esta manera \(z_0 = 1\) no pertenece en el conjunto de Mandelbrot. Pero si consideramos valores diferentes para \(z_0\) esto no siempre es el caso. Consideremos ahora el valor \(z_0 = i\). En este caso obtenemos: </p>
+        <table align="center" border="1">
+            
+            <tr>
+                <th><p>\(z_0\)</p></th>
+                <td><p>\(i\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_1\)</p></th>
+                <td><p>\(i^2 + i = -1 +i\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_2\)</p></th>
+                <td><p>\((-1 + i^2) + i = -2i + i = -i\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_3\)</p></th>
+                <td><p>\((-i)^2 + i = -1 +i\)</p></td>
+            </tr>
+            <tr>
+                <th><p>\(z_4\)</p></th>
+                <td><p>\((-1 + i)^2 + i = -i\)</p></td>
+            </tr>
+        </table>
+        <p>Es claro que en este caso al calcular más iteraciones los valores \(-1 + i\) y \(-i\) se repetirán. Todos estos son números complejos se encuentran a una distancia menor de 3 del origen. Así que se encuentran en un subconjunto acotado del plano; no tienden a infinito. Así que el número \(z_0 = i\) pertenece al conjunto de Mandelbrot.</p>
+    </div>
+    <div>
+        <center><p>Se le dará un link el cual le mostrará como se ve en esos valores</p>
+        <a href="ConjMandelbrotgraph.html">Conjunto de Mandelbrot gráfico</a></center>
+    </div>
+
+    <div>
+        <h2>Video explicativo</h2>
+        <p>A continuación, te presentamos un video que explica de manera visual y detallada el conjunto de Mandelbrot:</p>
+        <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/ovJcsL7vyrk" 
+                title="YouTube video player" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <div>
+        <h3>Referencias:</h3>
+        <p><a href="https://complex-analysis.com/contenido/conjunto_de_mandelbrot.html" id="ref1">Conjunto de Mandelbrot</a><br>
+        <a href="https://definicion.de/fractal/" id="ref2">Definición número complejo</a><br>
+        <a href="" id="ref3">Fractales</a></p>
+    </div>
+
+</body>
+</html>
